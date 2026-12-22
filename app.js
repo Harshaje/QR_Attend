@@ -482,7 +482,7 @@ function exportPDF(){
     const dateSessions=eligible.filter(se=>se.date===date);
     if(!dateSessions.length)return "—";
     if(dateSessions.some(se=>db.attendance.some(a=>a.sessionId===se.id&&a.studentId===st.id&&a.status==="Present")))return "P";
-    return dateSessions.every(se=>!!se.endTime)?"B":"—";
+    return dateSessions.every(se=>!!se.endTime)?"AB":"—";
   };
   // Split date columns into groups that fit the page after content-based sizing.
   const dateGroups=[];let current=[];
@@ -512,7 +512,7 @@ function exportPDF(){
     const total=widths.reduce((a,b)=>a+b,0),scale=Math.min(1,pageWidth/total);
     const fitted=widths.map(w=>w*scale);
     const drawHeader=(y)=>{
-      doc.setFont("helvetica","bold");doc.setFontSize(7);doc.setFillColor(230,235,245);doc.setDrawColor(190);
+      doc.setFont("helvetica","bold");doc.setFontSize(7);doc.setDrawColor(190);
       let x=pageLeft;
       headers.forEach((h,i)=>{doc.rect(x,y,fitted[i],rowH,"FD");const maxChars=Math.max(3,Math.floor((fitted[i]-3)/1.5));doc.text(String(h),x+1.5,y+5.2,{maxWidth:fitted[i]-3});x+=fitted[i]});
       doc.setFont("helvetica","normal");
@@ -529,7 +529,7 @@ function exportPDF(){
       y+=rowH;
     });
     doc.setFontSize(7);
-    doc.text("Legend: P = Present, B = Absent, — = Pending / no session. Attendance % = present lectures / eligible lectures.",pageLeft,Math.min(y+7,202));
+    doc.text("Legend: P = Present, AB = Absent, — = Pending / no session. Attendance % = present lectures / eligible lectures.",pageLeft,Math.min(y+7,202));
   });
   doc.save("date_wise_attendance_report.pdf");
 }
